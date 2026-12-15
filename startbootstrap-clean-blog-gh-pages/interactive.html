@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082d4c">
+  <meta name="description" content="Shred University presents: fresh park rat jokes for the lift line.">
+  <title>Shred University — Park Rat Joke Generator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #082d4c;
+      --blue: #087fa3;
+      --ice: #e7f3f8;
+      --ink: #183246;
+      --muted: #5e7280;
+      --paper: #fff;
+      --line: #dce8eb;
+      --gold: #ffbd45;
+      --orange: #ef6b35;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 1.25rem;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: url("assets/img/Snowboarding%20University%20Crest.png") center / cover fixed no-repeat;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    button, select { font: inherit; }
+    .page { width: min(100%, 760px); }
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: #3d6674;
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .55rem; }
+    .brand-mark {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      color: var(--navy);
+      background: var(--gold);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .conditions { color: #66838e; font-weight: 650; letter-spacing: .04em; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(1.5rem, 6vw, 3.5rem);
+      background: var(--paper);
+      border: 1px solid rgba(190, 214, 221, .8);
+      border-top: 5px solid var(--orange);
+      border-radius: 26px;
+      box-shadow: 0 24px 70px rgba(21, 62, 77, .13);
+    }
+    .card::before, .card::after {
+      position: absolute;
+      z-index: 0;
+      color: #f0f7f8;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .card::before { content: "✳"; top: -2rem; right: -1rem; font-size: 12rem; transform: rotate(18deg); }
+    .card::after { content: "❄"; bottom: 2.4rem; left: -1.7rem; font-size: 7rem; }
+    .content { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin: 0 0 .8rem;
+      color: var(--blue);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(2.5rem, 8vw, 4.8rem);
+      letter-spacing: -.065em;
+      line-height: .98;
+    }
+    .subtitle { margin: 1rem 0 2rem; color: var(--muted); font-size: 1.05rem; }
+    .joke-box {
+      min-height: 212px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(1.35rem, 4vw, 2.25rem);
+      background: linear-gradient(135deg, #f0f9fa, #f7fbfc);
+      border: 1px solid #dceff1;
+      border-radius: 18px;
+    }
+    .joke-label {
+      margin: 0 0 .8rem;
+      color: var(--blue);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    #joke {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      font-weight: 650;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .8rem;
+      margin-top: 1.25rem;
+    }
+    label { color: var(--muted); font-size: .82rem; font-weight: 700; }
+    select {
+      min-height: 48px;
+      padding: .65rem 2.3rem .65rem .9rem;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: .65rem; margin-left: auto; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      padding: .7rem 1.05rem;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+    .button:focus-visible, select:focus-visible { outline: 3px solid #f0b844; outline-offset: 3px; }
+    .button-primary { color: #fff; background: var(--navy); box-shadow: 0 5px 14px rgba(11, 37, 52, .18); }
+    .button-primary:hover { background: #17465a; }
+    .button-secondary { color: var(--navy); background: #fff; border-color: var(--line); }
+    .button-secondary:hover { background: #f5fafb; }
+    .hint { margin: 1.1rem 0 0; color: #81949b; font-size: .78rem; text-align: center; }
+    .footer { margin-top: 1.1rem; color: #6f8790; font-size: .78rem; text-align: center; }
+    @media (max-width: 560px) {
+      body { padding: .75rem; }
+      .topline { padding: 0 .2rem; font-size: .68rem; }
+      .conditions { text-align: right; }
+      .card { border-radius: 20px; }
+      .joke-box { min-height: 190px; }
+      .controls { align-items: stretch; }
+      .controls label { width: 100%; }
+      select { width: 100%; }
+      .button-row { width: 100%; margin-left: 0; }
+      .button-row .button { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline" aria-label="Lift Laughs mountain humor">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">SU</span> Shred University</span>
+      <span class="conditions">Park crew bulletin · 100% lift-line tested</span>
+    </div>
+
+    <section class="card" aria-labelledby="title">
+      <div class="content">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> Terrain Park • Student Life</p>
+        <h1 id="title">Park rat joke lap.</h1>
+        <p class="subtitle">Catch your breath in the lift line. We've got jokes to send.</p>
+
+        <div class="joke-box" aria-live="polite" aria-atomic="true">
+          <p class="joke-label" id="joke-category">Snowboard park joke</p>
+          <p id="joke">Why did the snowboarder bring a pencil to the mountain? To draw a fresh line.</p>
+        </div>
+
+        <div class="controls">
+          <label for="topic">Choose your crew</label>
+          <select id="topic">
+            <option value="all">Boards &amp; sticks</option>
+            <option value="snowboard">Snowboarding</option>
+            <option value="ski">Skiing</option>
+          </select>
+          <div class="button-row">
+            <button class="button button-secondary" id="copy" type="button" aria-label="Copy this joke">↗ <span>Steal this joke</span></button>
+            <button class="button button-primary" id="next" type="button">Next lap <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p class="hint" id="status" role="status">No backies. Pick a joke and drop in.</p>
+      </div>
+    </section>
+    <footer class="footer">Shred University • Keep it fun, keep it flowing.</footer>
+  </main>
+
+  <script>
+    const jokes = [
+      { topic: "snowboard", text: "Why'd the park rat bring a pencil to the hill? To sketch out a fresh line." },
+      { topic: "ski", text: "Why do skiers tell such good stories? They know how to make a long run short." },
+      { topic: "snowboard", text: "What'd one board say to the other? Catch you on the flip side, dude." },
+      { topic: "ski", text: "Why'd the skier bring a map to the lift? To stay on piste, obviously." },
+      { topic: "snowboard", text: "Why was the board so chill? It just went with the flow." },
+      { topic: "ski", text: "What's a skier's favorite song? Anything with a sick downhill beat." },
+      { topic: "snowboard", text: "What do park rats eat before first chair? Shredded wheat." },
+      { topic: "ski", text: "Why'd those skis get promoted? They were crushing every run." },
+      { topic: "snowboard", text: "What'd the rider say after stomping the landing? That was board-erline too clean." },
+      { topic: "ski", text: "Why don't skis ever get lost? They always follow the tracks, bro." },
+      { topic: "snowboard", text: "Why skip the elevator? The park rat wanted to earn that next lap." },
+      { topic: "ski", text: "What do you call a skier with a sweet tooth? A powder sugar rush." },
+      { topic: "snowboard", text: "What's a snowboarder's favorite class? Boardom and its history." },
+      { topic: "ski", text: "Why's the lift everyone's favorite? It's uplifting. Okay, that one was rough." },
+      { topic: "snowboard", text: "Why bring snacks to the park? For that air-n-b-protein." },
+      { topic: "ski", text: "What'd the skis say before first chair? Let's make tracks." },
+      { topic: "snowboard", text: "Why are park rats solid friends? They've always got your backside." },
+      { topic: "ski", text: "Why's winter a skier's favorite season? It's time to make a clean getaway." },
+      { topic: "snowboard", text: "What's a park rat's favorite dance? The snow-plow shuffle. Don't tell the crew." },
+      { topic: "ski", text: "What'd one ski tell the other at the top? Stick with me, this run's gonna rip." }
+    ];
+
+    const jokeElement = document.getElementById("joke");
+    const categoryElement = document.getElementById("joke-category");
+    const topicSelect = document.getElementById("topic");
+    const statusElement = document.getElementById("status");
+    let currentJoke = jokes[0];
+    let previousText = currentJoke.text;
+
+    function showNextJoke() {
+      const topic = topicSelect.value;
+      const choices = jokes.filter(joke => topic === "all" || joke.topic === topic);
+      const freshChoices = choices.filter(joke => joke.text !== previousText);
+      const pool = freshChoices.length ? freshChoices : choices;
+      currentJoke = pool[Math.floor(Math.random() * pool.length)];
+      previousText = currentJoke.text;
+      jokeElement.textContent = currentJoke.text;
+      categoryElement.textContent = currentJoke.topic === "ski" ? "Skiing joke" : "Snowboarding joke";
+      statusElement.textContent = "Fresh lap. Go on, drop it in the group chat.";
+    }
+
+    document.getElementById("next").addEventListener("click", showNextJoke);
+    topicSelect.addEventListener("change", showNextJoke);
+    document.getElementById("copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(currentJoke.text);
+        statusElement.textContent = "Yoink. Joke copied—go make the lift line laugh.";
+      } catch {
+        statusElement.textContent = "Copy's not working here. Select the joke and snag it the old-school way.";
+      }
+    });
+  </script>
+</body>
+</html>
